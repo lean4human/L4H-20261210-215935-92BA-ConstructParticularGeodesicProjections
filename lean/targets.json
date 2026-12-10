@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-215935-92BA-ConstructParticularGeodesicProjections",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Given real values $E,J$ for the integrals $h_0,f_0$, use computer algebra to construct the projections of particular solutions of the geodesic flow of $h_0$ onto the configuration plane $\\mathbb{R}^2_{(w,z)}$.\n\nGive a symbolic procedure that finds a compatible initial phase point from $E,J$ and produces the time-parametrized projection $t\\mapsto(w(t),z(t))$ from a chosen compatible initial phase point. Verify that the projected curve lifts to a solution of Hamilton’s equations for $h_0$ with both prescribed integral values.",
+          "title": "Constructing particular geodesic projections at prescribed integral levels",
+          "value": "The construction connects prescribed integral values and initial data to explicit geodesics. It gives their time-parametrized paths in coordinates that remain valid at repeated eigenvalues and on both sides of that locus."
+        },
+        "zh": {
+          "statement": "给定积分 $h_0,f_0$ 的实数值 $E,J$，用计算机代数构造 $h_0$ 的测地流特解在构型平面 $\\mathbb{R}^2_{(w,z)}$ 上的投影。\n\n给出符号计算步骤，由 $E,J$ 得到满足给定积分值的初始相点，再由选定的相容初始相点求出以哈密顿时间为参数的投影 $t\\mapsto(w(t),z(t))$。验证所得投影曲线可以提升为满足这两个给定积分值的 $h_0$ 哈密顿方程解。",
+          "title": "构造给定积分值的特解在构型平面上的投影",
+          "value": "这一构造把给定的积分值和初始数据与显式测地线联系起来。所得路径以哈密顿时间为参数，所用坐标在重特征值处及其两侧均有效。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "arXiv:2611.39065v1, Section 4.1, Problem 6, PDF page 27",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev posed this construction as Problem 6 in the cited preprint.",
+        "revision": "f067f2707597716583c6b0a6800d4775235a1046",
+        "sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7"
+      },
+      "state": "preparing",
+      "target_digest": "1cb2bffaecc8e1ede394a220116fa8672684559986e4e2979d5589b139d8a587"
+    }
+  }
 }
