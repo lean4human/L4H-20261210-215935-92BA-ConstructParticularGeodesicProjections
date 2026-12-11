@@ -1,0 +1,107 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The configuration space is the real affine plane with coordinates $(w,z)$. The Nijenhuis operator and the contravariant metric are $M=\\begin{pmatrix}-w & 1 \\\\ -z & 0\\end{pmatrix}$ and $g^{-1}=\\begin{pmatrix}0 & 1 \\\\ 1 & w\\end{pmatrix}$. Write $(w,z,p_1,p_2)$ for the canonical coordinates on $T^*\\mathbb{R}^2$, with momenta $p_1,p_2$ conjugate to $w,z$. The geodesic Hamiltonian and its quadratic first integral, in the notation of Proposition 3.1, are $h_0=I_0$ and $f_0=-I_1$. Their expressions are\n$$\nh_0=\\frac{2p_1p_2+wp_2^2}{2},\\qquad\nf_0=\\frac{-p_1^2-2wp_1p_2+(z-w^2)p_2^2}{2}.\n$$",
+      "id": "phase-and-integrals",
+      "lean_fragment": "  let h0 (w _z p1 p2 : ℝ) : ℝ :=\n    p1 * p2 + w * p2 ^ 2 / 2\n  let f0 (w z p1 p2 : ℝ) : ℝ :=\n    (-(p1 ^ 2) - 2 * w * p1 * p2 + (z - w ^ 2) * p2 ^ 2) / 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a symbolic procedure that finds a compatible initial phase point from $E,J$",
+      "id": "prescribed-levels",
+      "lean_fragment": "  (∀ e j : ℝ,\n    h0 0 (e ^ 2 + 2 * j) e 1 = e ∧ f0 0 (e ^ 2 + 2 * j) e 1 = j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A compatible initial phase point at $t=0$ satisfies $h_0=E$ and $f_0=J$.",
+      "id": "compatible-input",
+      "lean_fragment": "  ∀ (e j w0 z0 a b : ℝ),\n    h0 w0 z0 a b = e → f0 w0 z0 a b = j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "produces the time-parametrized projection $t\\mapsto(w(t),z(t))$ from a chosen compatible initial phase point.",
+      "id": "configuration-projection",
+      "lean_fragment": "    let wAt : ℝ → ℝ := fun t => w0 + b * t\n    let zAt : ℝ → ℝ := fun t => z0 + (a + w0 * b) * t + b ^ 2 / 4 * (t * t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Verify that the projected curve lifts to a solution of Hamilton’s equations for $h_0$ with both prescribed integral values.",
+      "id": "hamiltonian-lift",
+      "lean_fragment": "    ∃ p1At p2At : ℝ → ℝ,\n      wAt 0 = w0 ∧ zAt 0 = z0 ∧ p1At 0 = a ∧ p2At 0 = b ∧\n      ∀ t : ℝ,\n        HasDerivAt wAt (p2At t) t ∧\n        HasDerivAt zAt (p1At t + wAt t * p2At t) t ∧\n        HasDerivAt p1At (-(p2At t ^ 2 / 2)) t ∧\n        HasDerivAt p2At 0 t ∧\n        h0 (wAt t) (zAt t) (p1At t) (p2At t) = e ∧\n        f0 (wAt t) (zAt t) (p1At t) (p2At t) = j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The projection is $(w,z,p_1,p_2)\\mapsto(w,z)$. The domain includes all three cases $w^2-4z>0$, $w^2-4z=0$ and $w^2-4z<0$.",
+      "id": "real-plane-domain",
+      "lean_fragment": "  ∀ (e j w0 z0 a b : ℝ),\n    h0 w0 z0 a b = e → f0 w0 z0 a b = j →\n    let wAt : ℝ → ℝ := fun t => w0 + b * t\n    let zAt : ℝ → ℝ := fun t => z0 + (a + w0 * b) * t + b ^ 2 / 4 * (t * t)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f067f2707597716583c6b0a6800d4775235a1046",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition specifies a polynomial construction of a compatible initial phase point and the time-parametrized projection for any compatible starting point. It requires a global Hamiltonian lift with both levels preserved.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed Problem 6 and gave the underlying Hamiltonian and first integral in Section 4.1 of the cited preprint.",
+      "motivation": "Prescribed values of the geodesic Hamiltonian and its quadratic first integral link the original phase data to actual geodesics. The companion coordinates describe the projected trajectories at repeated eigenvalues and on either side of that locus.",
+      "statement": "Given real values $E,J$ for the integrals $h_0,f_0$, use computer algebra to construct the projections of particular solutions of the geodesic flow of $h_0$ onto the configuration plane $\\mathbb{R}^2_{(w,z)}$.\n\nGive a symbolic procedure that finds a compatible initial phase point from $E,J$ and produces the time-parametrized projection $t\\mapsto(w(t),z(t))$ from a chosen compatible initial phase point. Verify that the projected curve lifts to a solution of Hamilton’s equations for $h_0$ with both prescribed integral values.",
+      "title": "Constructing particular geodesic projections at prescribed integral levels"
+    },
+    "zh": {
+      "contribution": "Lean 命题给出构造相容初始相点的多项式步骤，并规定如何从任意相容初始相点得到以哈密顿时间为参数的投影。它要求该投影能提升为在全实时间内保持两个给定积分值的哈密顿轨道。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在所引预印本第 4.1 节提出第 6 题，并给出所用的哈密顿量和二次第一积分。",
+      "motivation": "给定测地哈密顿量及其二次第一积分的数值，可以把初始相数据与具体测地线联系起来。伴随坐标能统一描述重特征值处及其两侧的投影轨迹。",
+      "statement": "给定积分 $h_0,f_0$ 的实数值 $E,J$，用计算机代数构造 $h_0$ 的测地流特解在构型平面 $\\mathbb{R}^2_{(w,z)}$ 上的投影。\n\n给出符号计算步骤，由 $E,J$ 得到满足给定积分值的初始相点，再由选定的相容初始相点求出以哈密顿时间为参数的投影 $t\\mapsto(w(t),z(t))$。验证所得投影曲线可以提升为满足这两个给定积分值的 $h_0$ 哈密顿方程解。",
+      "title": "构造给定积分值的特解在构型平面上的投影"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215935-92BA-ConstructParticularGeodesicProjections",
+  "review_scope": {
+    "boundary_cases": "The construction covers positive, zero and negative discriminant, vanishing momenta, and zero or negative integral levels. It divides only by fixed nonzero numerical constants.",
+    "correspondence": {
+      "conclusion": "The target asserts that a specified initial point realizes each level pair and that the explicit time-dependent pair of base polynomials lifts to the canonical four-equation Hamiltonian system with both integrals preserved.",
+      "correspondence": "The requested computer algebra construction is supplied at the level of explicit polynomial operations, and the target requires the exact projected functions to admit an all-real-time lift through the input point.",
+      "definitions": "The companion operator, inverse metric and integral signs are the ones immediately preceding Problem 6. Four real scalars encode canonical cotangent coordinates and the target uses the two source polynomials in expanded form.",
+      "hypotheses": "Both levels are arbitrary real numbers. A chosen initial phase point for the projected trajectory is compatible exactly when the Hamiltonian and second integral initially equal those levels.",
+      "reviewer": "site-review-t5WQ65tCUJBVVn5idGl-g8AXkz1SZRHSEjHKY51JBaw",
+      "scope": "This is the full separately numbered Problem 6 in the potential-free setting. Foliation, added potentials, common-level connected components and wall reflection are separately posed in Problems 5, 7 through 13, and 16.",
+      "source_statement": "The fixed first version asks in Section 4.1, Problem 6, page 27 for a computer algebra construction of projections of particular geodesic solutions onto the real configuration plane at given levels of the two potential-free integrals."
+    },
+    "dependencies": "The original dependencies are the specialization on page 27 and the commuting geodesic integrals in Proposition 3.1. The Lean target imports Mathlib for real arithmetic and derivatives.",
+    "domains": "The phase space is represented by four real coordinates in canonical order, with real time and an unrestricted real affine configuration plane.",
+    "nonvacuity": "The first conjunct supplies a particular phase point for every prescribed pair and the second conjunct requires an actual lift of the specified projected functions for each compatible input.",
+    "preparer": "site-publication-f067f2707597716583c6b0a6800d4775235a1046",
+    "reviewer": "site-review-t5WQ65tCUJBVVn5idGl-g8AXkz1SZRHSEjHKY51JBaw",
+    "source_sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7",
+    "target_digest": "1cb2bffaecc8e1ede394a220116fa8672684559986e4e2979d5589b139d8a587"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "arXiv:2611.39065v1, Section 4.1, Problem 6, PDF page 27",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev posed this construction as Problem 6 in the cited preprint.",
+    "revision": "f067f2707597716583c6b0a6800d4775235a1046",
+    "sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7"
+  },
+  "source_digest": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7",
+  "sources": {
+    "README.md": {
+      "sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let h0 (w _z p1 p2 : ℝ) : ℝ :=\n    p1 * p2 + w * p2 ^ 2 / 2\n  let f0 (w z p1 p2 : ℝ) : ℝ :=\n    (-(p1 ^ 2) - 2 * w * p1 * p2 + (z - w ^ 2) * p2 ^ 2) / 2\n  (∀ e j : ℝ,\n    h0 0 (e ^ 2 + 2 * j) e 1 = e ∧ f0 0 (e ^ 2 + 2 * j) e 1 = j) ∧\n  ∀ (e j w0 z0 a b : ℝ),\n    h0 w0 z0 a b = e → f0 w0 z0 a b = j →\n    let wAt : ℝ → ℝ := fun t => w0 + b * t\n    let zAt : ℝ → ℝ := fun t => z0 + (a + w0 * b) * t + b ^ 2 / 4 * (t * t)\n    ∃ p1At p2At : ℝ → ℝ,\n      wAt 0 = w0 ∧ zAt 0 = z0 ∧ p1At 0 = a ∧ p2At 0 = b ∧\n      ∀ t : ℝ,\n        HasDerivAt wAt (p2At t) t ∧\n        HasDerivAt zAt (p1At t + wAt t * p2At t) t ∧\n        HasDerivAt p1At (-(p2At t ^ 2 / 2)) t ∧\n        HasDerivAt p2At 0 t ∧\n        h0 (wAt t) (zAt t) (p1At t) (p2At t) = e ∧\n        f0 (wAt t) (zAt t) (p1At t) (p2At t) = j\n",
+    "state": "preparing",
+    "target_digest": "1cb2bffaecc8e1ede394a220116fa8672684559986e4e2979d5589b139d8a587"
+  },
+  "target_id": "proposition"
+}

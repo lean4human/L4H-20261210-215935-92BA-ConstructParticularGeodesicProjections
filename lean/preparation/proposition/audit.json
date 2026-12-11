@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The inverse metric has determinant negative one for all real base coordinates, and both expanded polynomials are defined even at a repeated eigenvalue.",
+      "clause": "phase-and-integrals",
+      "conclusion": "The two polynomials identify the Hamiltonian and its first integral for every subsequent level constraint and trajectory equation.",
+      "definitions": "The companion matrix and the inverse metric are the background in Section 4.1. The Lean definitions use the expanded Hamiltonian and the negative of the second integral with exactly the displayed coefficients.",
+      "dependencies": "The source dependencies are Proposition 3.1 and the specialization before Problem 6 on page 27. Lean uses the explicit polynomials and Mathlib real arithmetic.",
+      "hypotheses": "The canonical momenta are paired with the two base coordinates in order and the system in use has zero added potentials.",
+      "nonvacuity": "The coefficient of the Hamiltonian cross term is one after applying the half factor, and the remaining squared terms carry their displayed signs.",
+      "quantifiers": "The two local definitions take four real canonical phase coordinates and are available for every starting point and every time.",
+      "scope_and_credit": "The geometric definitions come from Bolsinov, Konyaev and Matveev. Their matrices explain the choice of polynomials and carry no separate matrix proof obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same formula covers zero and negative values because it uses only globally defined polynomial arithmetic and the second momentum is fixed at one.",
+      "clause": "prescribed-levels",
+      "conclusion": "Substituting the explicit initial point gives the first prescribed value in the Hamiltonian and the second in the quadratic first integral.",
+      "definitions": "The formula takes base coordinates zero and the square of the first level plus twice the second, with momenta equal to the first level and one.",
+      "dependencies": "The check uses the two quadratic polynomials identified in Section 4.1 and the ordinary field operations on real numbers.",
+      "hypotheses": "All pairs of real values are eligible. No sign, independence, regular-value or prior-existence hypothesis is required.",
+      "nonvacuity": "An explicit compatible phase point for every level pair prevents the compatibility premise in the trajectory clause from making the construction vacuous.",
+      "quantifiers": "One explicit formula must realize each pair of real prescribed values, including any zero or negative value.",
+      "scope_and_credit": "The original question asks for prescribed levels. The concrete choice of a compatible phase point is part of the formal encoding of that request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial momenta can vanish individually or together whenever compatible. The hypotheses allow all three base discriminant cases.",
+      "clause": "compatible-input",
+      "conclusion": "Every compatible input produces the specified projected curve and a lift, with all four original phase coordinates recovered at time zero.",
+      "definitions": "The four scalar inputs are the initial base coordinates followed by the two initial conjugate momenta in canonical order.",
+      "dependencies": "Compatibility is evaluated using the exact expanded polynomials and no separation coordinates or regularity condition.",
+      "hypotheses": "The only input conditions are the two equalities that identify the Hamiltonian and other integral with their prescribed initial values.",
+      "nonvacuity": "The first conjunct gives a compatible input for every level pair and the second conjunct handles arbitrary compatible inputs.",
+      "quantifiers": "The projection clause allows every real level pair and every real quadruple chosen as its initial phase point.",
+      "scope_and_credit": "The frozen manuscript makes explicit the chosen initial point needed to specify a particular solution in the authors’ construction problem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the quadratic coefficient vanishes, the output still gives a valid affine curve. Vanishing momenta can give a stationary curve.",
+      "clause": "configuration-projection",
+      "conclusion": "The output is the explicit time-parametrized ordered pair of base coordinates, with the corresponding phase lift checked in the following clause.",
+      "definitions": "The first component is affine with slope equal to the initial second momentum. The other has initial linear coefficient equal to the first momentum plus the first coordinate times the second momentum, and quadratic coefficient equal to one fourth of the squared second momentum.",
+      "dependencies": "Ordinary real polynomial operations specify the construction. The lift clause checks its relation to the original Hamiltonian in canonical coordinates.",
+      "hypotheses": "The formulas use four real initial phase coordinates on the given levels. There is no change of clocks or requirement to remain in a separation chart.",
+      "nonvacuity": "The target fixes polynomial expressions from the data and requires their lift. Arbitrary existential base paths would not supply the requested symbolic procedure.",
+      "quantifiers": "The formula for each compatible initial point defines both real coordinate functions for every real Hamiltonian time.",
+      "scope_and_credit": "This is the projection of a trajectory requested in Problem 6. The construction uses closed formulas and specifies the algorithm mathematically without naming a computer algebra package.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The original canonical coordinates keep all equations defined at repeated eigenvalues, at zero momenta and over nonreal separation eigenvalues.",
+      "clause": "hamiltonian-lift",
+      "conclusion": "The derivative conditions are the canonical Hamilton equations of the displayed Hamiltonian. The timewise level equalities require conservation of both prescribed levels along the lift.",
+      "definitions": "The lift combines the two fixed polynomial base functions and the two momentum functions into a trajectory in the four canonical phase coordinates.",
+      "dependencies": "Mathlib supplies the derivative predicate. The coordinate equations use the two momentum partial derivatives of the paper’s Hamiltonian. The momentum equations use the negative partial derivatives with respect to the two base coordinates.",
+      "hypotheses": "Both functions start at the prescribed momenta and the two base components start at the chosen coordinates. The two prescribed initial level equalities remain the input conditions.",
+      "nonvacuity": "The actual initial equalities and derivative conditions exclude a merely formal curve with no trajectory realizing the initial phase data or the levels.",
+      "quantifiers": "For each eligible initial point there is a pair of real momentum functions such that the four derivative conditions and two level equalities hold for every real time.",
+      "scope_and_credit": "The obligation verifies a lift for the authorial potential-free system throughout real time, without imposing a uniqueness or foliation classification claim.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive, zero and negative discriminant respectively allow distinct real, repeated real and complex-conjugate eigenvalues. The base plane stays real in all three cases.",
+      "clause": "real-plane-domain",
+      "conclusion": "The global polynomial formulas and all-time phase-lift conditions apply on the whole real configuration plane of the original question.",
+      "definitions": "The projection forgets the momenta and the characteristic discriminant of the companion matrix separates the three indicated cases.",
+      "dependencies": "Equation (28) identifies the discriminant and the canonical coordinate formulas use no square root or division by an eigenvalue difference.",
+      "hypotheses": "The target imposes only the two level equations. No inequality on the discriminant and no ordered-eigenvalue chart appears.",
+      "nonvacuity": "Compatible stationary zero-level initial data may be chosen over every point of the base plane, including directly on the discriminant boundary.",
+      "quantifiers": "All real initial base coordinates are eligible whenever the initial momenta give the prescribed levels.",
+      "scope_and_credit": "The discriminant discussion locates the domain of Problem 6 and gives context for the distinct foliation question in Problem 5.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "476332697913cc61bae344fa795abab0e5e670b4299b7f946a1c3e620e906499",
+  "repository": "lean4human/L4H-20261210-215935-92BA-ConstructParticularGeodesicProjections",
+  "reviewer_operation": "site-review-t5WQ65tCUJBVVn5idGl-g8AXkz1SZRHSEjHKY51JBaw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact Problem 6 on page 27 has one request, to construct particular projected solutions at prescribed values of the potential-free integrals. The frozen manuscript explains the choice of initial point, the symbolic projection and the Hamiltonian lift. The exact Target defines both polynomials, supplies a starting point at each pair of real levels, fixes polynomial projections for any compatible input and requires every Hamilton equation and both conserved levels for all real times. The neighboring foliation, potential and wall problems are distinct original prompts.",
+  "source_digest": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7",
+  "target_id": "proposition"
+}

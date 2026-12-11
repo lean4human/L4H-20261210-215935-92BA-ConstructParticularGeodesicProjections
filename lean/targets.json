@@ -24,6 +24,30 @@
           "value": "这一构造把给定的积分值和初始数据与显式测地线联系起来。所得路径以哈密顿时间为参数，所用坐标在重特征值处及其两侧均有效。"
         }
       },
+      "review": {
+        "boundary_cases": "The construction covers positive, zero and negative discriminant, vanishing momenta, and zero or negative integral levels. It divides only by fixed nonzero numerical constants.",
+        "correspondence": {
+          "conclusion": "The target asserts that a specified initial point realizes each level pair and that the explicit time-dependent pair of base polynomials lifts to the canonical four-equation Hamiltonian system with both integrals preserved.",
+          "correspondence": "The requested computer algebra construction is supplied at the level of explicit polynomial operations, and the target requires the exact projected functions to admit an all-real-time lift through the input point.",
+          "definitions": "The companion operator, inverse metric and integral signs are the ones immediately preceding Problem 6. Four real scalars encode canonical cotangent coordinates and the target uses the two source polynomials in expanded form.",
+          "hypotheses": "Both levels are arbitrary real numbers. A chosen initial phase point for the projected trajectory is compatible exactly when the Hamiltonian and second integral initially equal those levels.",
+          "reviewer": "site-review-t5WQ65tCUJBVVn5idGl-g8AXkz1SZRHSEjHKY51JBaw",
+          "scope": "This is the full separately numbered Problem 6 in the potential-free setting. Foliation, added potentials, common-level connected components and wall reflection are separately posed in Problems 5, 7 through 13, and 16.",
+          "source_statement": "The fixed first version asks in Section 4.1, Problem 6, page 27 for a computer algebra construction of projections of particular geodesic solutions onto the real configuration plane at given levels of the two potential-free integrals."
+        },
+        "dependencies": "The original dependencies are the specialization on page 27 and the commuting geodesic integrals in Proposition 3.1. The Lean target imports Mathlib for real arithmetic and derivatives.",
+        "domains": "The phase space is represented by four real coordinates in canonical order, with real time and an unrestricted real affine configuration plane.",
+        "evidence": {
+          "audit_sha256": "489a99f7af0d75346aa22aca9fde6311c435bf9bf2b0e2e73de6b41799780c98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "476332697913cc61bae344fa795abab0e5e670b4299b7f946a1c3e620e906499"
+        },
+        "nonvacuity": "The first conjunct supplies a particular phase point for every prescribed pair and the second conjunct requires an actual lift of the specified projected functions for each compatible input.",
+        "preparer": "site-publication-f067f2707597716583c6b0a6800d4775235a1046",
+        "reviewer": "site-review-t5WQ65tCUJBVVn5idGl-g8AXkz1SZRHSEjHKY51JBaw",
+        "source_sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7",
+        "target_digest": "1cb2bffaecc8e1ede394a220116fa8672684559986e4e2979d5589b139d8a587"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "f067f2707597716583c6b0a6800d4775235a1046",
         "sha256": "0a2585057f4a7e25bb852d320ddfd46e63e4fec3f4ceef57c77ffeb5394f5ef7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cb2bffaecc8e1ede394a220116fa8672684559986e4e2979d5589b139d8a587"
     }
   }
